@@ -34,9 +34,8 @@ public class Main {
 
         int ergebnis = 1;
 
-        for (int i :  top3) {
-            ergebnis *= i;
-        }
+
+        ergebnis = top3.get(0) * top3.get(1) * top3.get(2);
 
         System.out.println(ergebnis);
     }
