@@ -1,0 +1,19 @@
+$michi = file_get_contents("src/input.txt");
+$zeilen = explode("\n", $michi);
+$list = [];
+
+foreach ($zeilen as $zeile) {
+    $neueZeile = trim($zeile);
+    if (array_key_exists($neueZeile, $list)) {
+        $list[$neueZeile]++;
+    } else {
+        $list[$neueZeile] = 1;
+    }
+}
+
+sort($list);
+$topNumbers = array_slice(array_keys($list), 0, 3);
+
+$result = $topNumbers[0] * $topNumbers[1] * $topNumbers[2];
+
+echo $result;
